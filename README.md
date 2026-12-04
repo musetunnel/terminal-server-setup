@@ -1,7 +1,7 @@
 # terminal-server-setup
 
-SiuTeam terminal + tunnel stack: a command-mode web terminal and a test page,
-exposed as `https://<uid>musetunnel.site` through the TunnelServer already
+muse terminal + tunnel stack: a command-mode web terminal and a test page,
+exposed as `https://<uid>.musetunnel.site` through the TunnelServer already
 running on the VPS (IIS, `musetunnel.site`, no token). Linux-only.
 
 ## Contents
@@ -46,11 +46,11 @@ bash ~/workspace/tunnel-apps/start-apps.sh
 
 ```bash
 curl http://127.0.0.1:3001/healthz            # {"ok":true}
-curl https://termp9mzzvwxmusetunnel.site/healthz
-curl https://livetestmusetunnel.site/   # 200
+curl https://<uid>.musetunnel.site/healthz
+curl https://livetest-uid.musetunnel.site/   # 200
 TOKEN=$(cat ~/workspace/terminal-server/auth-token)
 curl -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
-  -d '{"command":"ls"}' https://termp9mzzvwxmusetunnel.site/api/run
+  -d '{"command":"ls"}' https://<uid>.musetunnel.site/api/run
 ```
 
 ## Notes

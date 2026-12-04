@@ -12,7 +12,7 @@
 }
 ```
 - `name`: ten goi, dung cho ten log/pid. `uid`: UID tunnel, mo o
-  `https://<uid>musetunnel.site`. `port`: app nghe o port nay.
+  `https://<uid>.musetunnel.site`. `port`: app nghe o port nay.
 - `command`: lenh chay app (chay bang `bash -c` trong `cwd`).
 - `enabled: false`: tam tat app do (launcher se stop process cua no).
 
@@ -27,7 +27,7 @@ roi start lai theo config moi.
 ## Hook
 Hook `tunnel-apps-watch` (~/hooks/) poll `config.json` moi 60 giay.
 File doi thi wake Min, Min chay lai `start-apps.sh` de dong bo va kiem
-tra tung URL `https://<uid>musetunnel.site`.
+tra tung URL `https://<uid>.musetunnel.site`.
 
 ## Trang thai
 - Log: `logs/<name>.app.log`, `logs/<name>.tunnel.log`
