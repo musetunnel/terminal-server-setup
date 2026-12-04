@@ -22,7 +22,7 @@ running on the VPS (IIS, `musetunnel.site`, no token). Linux-only.
 # 0. Prerequisites: Node 24 (put it at ~/node24 so it survives VM resets).
 #    No Python needed — the launcher is pure bash.
 # 1. Clone (repo is public — no login needed):
-git clone https://github.com/phuongnv196/terminal-server-setup.git ~/workspace/terminal-server-setup
+git clone https://github.com/musetunnel/terminal-server-setup.git ~/workspace/terminal-server-setup
 cd ~/workspace/terminal-server-setup
 # 2. Lay out the files where the launcher expects them:
 cp -r terminal-server tunnel-apps ~/workspace/
