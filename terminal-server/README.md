@@ -2,7 +2,7 @@
 
 A small, token-authenticated terminal server intended to run behind the Muse TunnelClient.
 
-Live: https://<uid>.musetunnel.site — port 3001, UID `termp9mzzvwx`
+Live: https://<uid>.musetunnel.site — port 3001, UID `<uid>`
 (config in `~/workspace/tunnel-apps/config.json`, started via `restart-terminal.sh`).
 
 ## Command mode (current, since 2026-12-03 10:40 UTC)

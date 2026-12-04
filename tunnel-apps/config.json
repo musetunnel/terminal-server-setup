@@ -6,7 +6,7 @@
       "enabled": true,
       "name": "test-page",
       "port": 3000,
-      "uid": "livetest"
+      "uid": "livetest-<uid>"
     },
     {
       "command": "PORT=3001 /home/hatch/node24/bin/node server.js",
@@ -14,7 +14,7 @@
       "enabled": true,
       "name": "terminal-server",
       "port": 3001,
-      "uid": "termp9mzzvwx"
+      "uid": "<uid>"
     }
   ],
   "server": "wss://musetunnel.site"

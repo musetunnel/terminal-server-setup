@@ -94,7 +94,7 @@ kill_tunnel_by_uid() { # kill_tunnel_by_uid <uid> — kill TunnelClient theo uid
 tunnel_stale() { # tunnel_stale <uid> — 0 neu client con chay nhung dang ky
   # tren TunnelServer da chet: public URL tra 404 "Tunnel not found or offline".
   # TUNNEL_PROBE_URL chi de test (tro toi server gia lap tra body 404 do).
-  local uid="$1" url="${TUNNEL_PROBE_URL:-https://$uidmusetunnel.site/}" body
+  local uid="$1" url="${TUNNEL_PROBE_URL:-https://$uid.musetunnel.site/}" body
   body="$(curl -s -m 10 "$url" 2>/dev/null || true)"
   case "$body" in
     *"Tunnel not found or offline"*) return 0 ;;
@@ -149,7 +149,7 @@ while IFS= read -r app; do
   port="$(echo "$app" | jq -r '.port')"
   cmd="$(echo "$app" | jq -r '.command')"
   cwd="$(echo "$app" | jq -r --arg base "$BASE" '.cwd // $base')"
-  echo "[$name] uid=$uid port=$port -> https://$uidmusetunnel.site"
+  echo "[$name] uid=$uid port=$port -> https://$uid.musetunnel.site"
   if port_open "$port"; then
     echo "  app da chay o port $port, de yen"
   else

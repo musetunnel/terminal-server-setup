@@ -50,7 +50,7 @@ newly_down=""
 while IFS=: read -r name uid; do
   [[ -z "$uid" ]] && continue
   tmp="$(mktemp)"
-  code="$(curl -s -m 10 -o "$tmp" -w '%{http_code}' "https://${uid}musetunnel.site/" 2>/dev/null || echo "000")"
+  code="$(curl -s -m 10 -o "$tmp" -w '%{http_code}' "https://${uid}.musetunnel.site/" 2>/dev/null || echo "000")"
   body="$(head -c 200 "$tmp" 2>/dev/null || true)"
   rm -f "$tmp"
   status="up"
