@@ -1,0 +1,6 @@
+auth-token
+node_modules/
+__pycache__/
+*.pid
+logs/
+state/

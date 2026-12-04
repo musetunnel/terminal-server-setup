@@ -1,0 +1,21 @@
+{
+  "apps": [
+    {
+      "command": "/home/hatch/node24/bin/node server.js",
+      "cwd": "/home/hatch/workspace/cloudflare-tunnel-test",
+      "enabled": true,
+      "name": "test-page",
+      "port": 3000,
+      "uid": "livetest"
+    },
+    {
+      "command": "PORT=3001 /home/hatch/node24/bin/node server.js",
+      "cwd": "/home/hatch/workspace/terminal-server",
+      "enabled": true,
+      "name": "terminal-server",
+      "port": 3001,
+      "uid": "termp9mzzvwx"
+    }
+  ],
+  "server": "wss://musetunnel.site"
+}

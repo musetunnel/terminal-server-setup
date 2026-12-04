@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "id": "tunnel-apps-watch",
+  "enabled": true,
+  "script_path": "~/hooks/scripts/tunnel-apps-watch.sh",
+  "prompt": "A tunnel-apps tunnel is offline (\"Tunnel not found or offline\") or config.json changed. Run bash ~/workspace/tunnel-apps/start-apps.sh to restart the apps and TunnelClients listed in config.json. Then check each app: curl the terminal service https://termp9mzzvwxmusetunnel.site/healthz (expect {\"ok\":true}) and the test page https://livetestmusetunnel.site/ (expect 200), and report in one short message which apps are live and which still fail, with the error from the log if any. Never print or reveal the terminal bearer token.",
+  "poll_interval_secs": 60,
+  "script_timeout_secs": 600,
+  "delivery": {
+    "surface": "side_chat",
+    "to": "04b0257d-7eeb-4ef9-82fd-6a57515c36e6"
+  },
+  "presentation_locale": "en-US",
+  "created_at_ms": 1796276214513,
+  "updated_at_ms": 1796292127068
+}
