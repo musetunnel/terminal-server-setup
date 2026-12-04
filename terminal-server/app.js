@@ -26,6 +26,13 @@ function redraw() {
 function newPrompt() { line = ''; cursor = 0; historyIdx = -1; terminal.write('\r\n' + prompt()); }
 function print(text) { terminal.write(text.replace(/\n/g, '\r\n')); }
 
+function clearTerminal() {
+  // Queue clearing after pending output, and remove scrollback as well.
+  terminal.write('\x1b[2J\x1b[3J\x1b[H');
+  if (!running) redraw();
+  terminal.focus();
+}
+
 async function postRun(command, runCwd) {
   const res = await fetch('/api/run', {
     method: 'POST', credentials: 'same-origin',
@@ -40,6 +47,11 @@ async function runCommand(raw) {
   const cmd = raw.trim();
   if (!cmd) { newPrompt(); return; }
   history.push(raw); historyIdx = -1; savedLine = '';
+  if (cmd === 'clear' || cmd === 'cls') {
+    line = ''; cursor = 0;
+    clearTerminal();
+    return;
+  }
   terminal.write('\r\n');
   // Let Bash resolve home, quoted paths, relative paths and symlinks.
   const cdMatch = /^\s*cd(?:\s+(.+?))?\s*$/.exec(cmd);
@@ -76,6 +88,7 @@ async function runCommand(raw) {
   }
 }
 terminal.onData((data) => {
+  if (data === '\x0c') { clearTerminal(); return; } // Ctrl-L
   if (running) {
     if (data === '\x03') { // Ctrl-C khi dang chay: huy lenh
       fetch('/api/cancel', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: '{}' }).catch(() => { });
@@ -85,7 +98,6 @@ terminal.onData((data) => {
   }
   if (data === '\r') { const cmd = line; runCommand(cmd); return; } // POST data khi Enter
   if (data === '\x03') { terminal.write('^C'); newPrompt(); return; } // Ctrl-C: xoa dong
-  if (data === '\x0c') { terminal.clear(); terminal.write(prompt() + line); redraw(); return; } // Ctrl-L
   if (data === '\x7f') { // Backspace
     if (cursor > 0) { line = line.slice(0, cursor - 1) + line.slice(cursor); cursor--; redraw(); }
     return;
@@ -118,6 +130,7 @@ terminal.onResize(() => { fit.fit(); });
 document.getElementById('terminal').addEventListener('pointerdown', () => terminal.focus());
 new ResizeObserver(() => fit.fit()).observe(document.getElementById('terminal'));
 document.getElementById('reconnect').onclick = () => location.reload();
+document.getElementById('clear').onclick = clearTerminal;
 
 terminal.write(prompt());
 status.textContent = 'Chế độ lệnh — gõ lệnh rồi Enter';
