@@ -78,7 +78,7 @@ async function runCommand(raw) {
 terminal.onData((data) => {
   if (running) {
     if (data === '\x03') { // Ctrl-C khi dang chay: huy lenh
-      fetch('/api/cancel', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: '{}' }).catch(() => {});
+      fetch('/api/cancel', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: '{}' }).catch(() => { });
       terminal.write('^C');
     }
     return;
@@ -119,7 +119,6 @@ document.getElementById('terminal').addEventListener('pointerdown', () => termin
 new ResizeObserver(() => fit.fit()).observe(document.getElementById('terminal'));
 document.getElementById('reconnect').onclick = () => location.reload();
 
-terminal.write('Muse Terminal — chế độ lệnh (không Socket.IO).\r\nGõ lệnh rồi Enter để chạy, mỗi lệnh là 1 POST /api/run.\r\n');
 terminal.write(prompt());
 status.textContent = 'Chế độ lệnh — gõ lệnh rồi Enter';
 terminal.focus();
