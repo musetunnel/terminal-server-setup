@@ -5,8 +5,11 @@
 {
   "server": "wss://musetunnel.site",
   "apps": [
-    { "name": "test-page", "uid": "livetest", "port": 3000,
-      "command": "node server.js", "cwd": "/home/hatch/workspace/cloudflare-tunnel-test",
+    { "name": "terminal-server", "uid": "<uid>", "port": 3001,
+      "command": "PORT=3001 /home/hatch/node24/bin/node server.js", "cwd": "/home/hatch/workspace/terminal-server",
+      "enabled": true },
+    { "name": "media-generation-api", "uid": "<mediagen-uid>", "port": 4002,
+      "command": "PORT=4002 /home/hatch/node24/bin/node server.js", "cwd": "/home/hatch/workspace/media-generation-api",
       "enabled": true }
   ]
 }
@@ -35,7 +38,7 @@ tra tung URL `https://<uid>.musetunnel.site`.
 - Cau hinh da ap dung lan cuoi: `state/applied.json`
 
 ## Luu y
-- Client livetest hien chay tren may nay la process test, khong phai
-  service: VM restart / mat ket noi thi no tat, khong tu noi lai.
-  Muon chay lau dai thi chay client tren may anh / VPS, kem auto-restart.
+- TunnelClient v1.2.0 co keep-alive (`{"type":"ping"}` moi 20s) va tu reconnect
+  (backoff 2s -> 30s). Launcher + hook `tunnel-apps-watch` la lop bao ve thu 2
+  khi process bi tat hoac stale.
 - Khong co token: ai cung dang ky duoc bat ky UID nao, dung UID kho doan.

@@ -1,20 +1,20 @@
 {
   "apps": [
     {
-      "command": "/home/hatch/node24/bin/node server.js",
-      "cwd": "/home/hatch/workspace/cloudflare-tunnel-test",
-      "enabled": true,
-      "name": "test-page",
-      "port": 3000,
-      "uid": "livetest-<uid>"
-    },
-    {
       "command": "PORT=3001 /home/hatch/node24/bin/node server.js",
       "cwd": "/home/hatch/workspace/terminal-server",
       "enabled": true,
       "name": "terminal-server",
       "port": 3001,
       "uid": "<uid>"
+    },
+    {
+      "command": "PORT=4002 /home/hatch/node24/bin/node server.js",
+      "cwd": "/home/hatch/workspace/media-generation-api",
+      "enabled": true,
+      "name": "media-generation-api",
+      "port": 4002,
+      "uid": "<mediagen-uid>"
     }
   ],
   "server": "wss://musetunnel.site"
